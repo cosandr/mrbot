@@ -1,12 +1,12 @@
 ARG PY_VER=3.10
-FROM python:${PY_VER}-bullseye AS builder
+FROM python:${PY_VER}-trixie AS builder
 
 ENV DEBIAN_FRONTEND="noninteractive"
 
 RUN apt-get update && \
     apt-get upgrade -y && \
     echo 'apt: install deps' && \
-    apt-get -qq install build-essential git pkg-config libhdf5-103 libhdf5-dev
+    apt-get -qq install build-essential git pkg-config
 
 ENV PATH="/opt/venv/bin:$PATH"
 
@@ -17,26 +17,24 @@ RUN python -m venv /opt/venv && \
     echo 'pip: install deps' && \
     pip install ${PIP_ARGS} -r /tmp/req.txt
 
-FROM python:${PY_VER}-slim-bullseye
+FROM python:${PY_VER}-slim-trixie
 
-ARG OVERLAY_VERSION="v2.2.0.3"
-
-ADD https://github.com/just-containers/s6-overlay/releases/download/${OVERLAY_VERSION}/s6-overlay-amd64.tar.gz /tmp/
 COPY --from=builder /opt/venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH" \
     LANGUAGE="en_US.UTF-8" \
     LANG="en_US.UTF-8" \
     TERM="xterm" \
-    PYTHONUNBUFFERED="1"
+    PYTHONUNBUFFERED="1" \
+    HOME="/home/abc" \
+    MPLCONFIGDIR="/home/abc/.config/matplotlib" \
+    PGPASSFILE="/home/abc/.pgpass"
 
 RUN apt-get update && \
     apt-get upgrade -y && \
     echo '**** apt: install deps ****' && \
     DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install \
-        curl sudo locales texlive dvipng libffi-dev && \
-    echo '**** S6: Install ****' && \
-    tar xzf /tmp/s6-overlay-amd64.tar.gz -C / && \
+        curl dumb-init locales texlive dvipng libffi-dev && \
     echo '**** user: Create abc user and group ****' && \
     groupadd --gid 1000 abc && useradd --create-home --gid 1000 --uid 1000 abc && \
     echo '**** locale setup ****' && \
@@ -48,7 +46,14 @@ RUN apt-get update && \
         /var/lib/apt/lists/* \
         /var/tmp/*
 
-COPY docker/files/root/ /
-COPY . /app
+COPY --chown=root:root --chmod=u=rwX,go=rX . /app
+COPY --chown=root:root --chmod=755 docker/entrypoint.sh /entrypoint.sh
 
-ENTRYPOINT [ "/init" ]
+# Precompile bytecode so the read-only /app needs no __pycache__ writes at runtime
+RUN python -m compileall -q /app
+
+WORKDIR /app
+
+USER abc
+
+ENTRYPOINT [ "/usr/bin/dumb-init", "--", "/entrypoint.sh" ]
