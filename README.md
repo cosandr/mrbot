@@ -1,7 +1,7 @@
 # MrBot - A Discord Bot
 
 Host requirements (Debian):
-`texlive dvipng libffi-dev libnacl-dev libopus-dev ffmpeg`
+`texlive dvipng libffi-dev`
 
 A PostgreSQL server is required.
 
@@ -75,7 +75,6 @@ Example `./launcher.py json-config -c config/config.json -g config/guild.json`
     },
     "channels": {
         "exceptions": 444276260164665321,
-        "default_voice": 453141750106882032,
         "test": 453141750106882033
     }
 }

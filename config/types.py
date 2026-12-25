@@ -276,7 +276,6 @@ class PathsConfig(BaseConfig):
 class ChannelsConfig(BaseConfig):
     def __init__(self, **kwargs):
         self.exceptions: Optional[int] = kwargs.pop('exceptions', None)
-        self.default_voice: Optional[int] = kwargs.pop('default_voice', None)
         self.test: Optional[int] = kwargs.pop('test', None)
 
 

@@ -6,7 +6,6 @@ import aiohttp
 import asyncpg
 import discord
 
-from cogs.music.errors import *
 from ext.brains.errors import *
 from ext.context import Context
 from ext.errors import *
@@ -118,14 +117,6 @@ async def on_command_error(ctx: Context, error: commands.CommandError):
 
     elif isinstance(error, ArgParseMessageError):
         return await ctx.send(error.message)
-
-    elif isinstance(error, NoVoiceConnectionError):
-        cmd_name = f'{ctx.prefix}{ctx.command.qualified_name}'
-        return await ctx.send(f"`{cmd_name}` requires the bot to be connected to a voice channel.")
-
-    elif isinstance(error, EmptyPlaylistError):
-        cmd_name = f'{ctx.prefix}{ctx.command.qualified_name}'
-        return await ctx.send(f"`{cmd_name}` requires a non-empty playlist.")
 
     traceback_str = ''.join(traceback.format_exception(type(error), error, error.__traceback__))
     ctx.bot.logger.error(traceback_str)

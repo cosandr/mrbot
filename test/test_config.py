@@ -145,7 +145,6 @@ async def test_from_psql(mocker: pytest_mock.MockFixture):
                     "paths": {"data": "/main_data", "upload": "/main_upload"},
                     "channels": {
                         "exceptions": 444276260164665321,
-                        "default_voice": 453141750106882032,
                         "test": 453141750106882033,
                     },
                 }
@@ -200,7 +199,6 @@ async def test_from_psql(mocker: pytest_mock.MockFixture):
         ),
         channels=ChannelsConfig(
             exceptions=444276260164665321,
-            default_voice=453141750106882032,
             test=453141750106882033,
         ),
         http=HttpConfig(),
@@ -219,7 +217,6 @@ async def test_from_psql(mocker: pytest_mock.MockFixture):
     assert config.paths.data == expected_config.paths.data
     assert config.paths.upload == expected_config.paths.upload
     assert config.channels.exceptions == expected_config.channels.exceptions
-    assert config.channels.default_voice == expected_config.channels.default_voice
     assert config.channels.test == expected_config.channels.test
 
     assert config.http.host == expected_config.http.host
@@ -263,7 +260,6 @@ async def test_from_env_psql_override(mocker: pytest_mock.MockFixture):
                     "paths": {"data": "/main_data", "upload": "/main_upload"},
                     "channels": {
                         "exceptions": 444276260164665321,
-                        "default_voice": 453141750106882032,
                         "test": 453141750106882033,
                     },
                 }
@@ -318,7 +314,6 @@ async def test_from_env_psql_override(mocker: pytest_mock.MockFixture):
         ),
         channels=ChannelsConfig(
             exceptions=444276260164665321,
-            default_voice=453141750106882032,
             test=453141750106882033,
         ),
         http=HttpConfig(),
@@ -337,7 +332,6 @@ async def test_from_env_psql_override(mocker: pytest_mock.MockFixture):
     assert config.paths.data == expected_config.paths.data
     assert config.paths.upload == expected_config.paths.upload
     assert config.channels.exceptions == expected_config.channels.exceptions
-    assert config.channels.default_voice == expected_config.channels.default_voice
     assert config.channels.test == expected_config.channels.test
 
     assert config.http.host == expected_config.http.host
@@ -377,7 +371,6 @@ async def test_from_env_psql_simple(mocker: pytest_mock.MockFixture):
                     "approved_guilds": [111112222233333444],
                     "channels": {
                         "exceptions": 444276260164665321,
-                        "default_voice": 453141750106882032,
                         "test": 453141750106882033,
                     },
                 }
@@ -419,7 +412,6 @@ async def test_from_env_psql_simple(mocker: pytest_mock.MockFixture):
         ),
         channels=ChannelsConfig(
             exceptions=444276260164665321,
-            default_voice=453141750106882032,
             test=453141750106882033,
         ),
         http=HttpConfig(host="0.0.0.0", port=8888),
@@ -444,7 +436,6 @@ async def test_from_env_psql_simple(mocker: pytest_mock.MockFixture):
     assert config.paths.data == expected_config.paths.data
     assert config.paths.upload == expected_config.paths.upload
     assert config.channels.exceptions == expected_config.channels.exceptions
-    assert config.channels.default_voice == expected_config.channels.default_voice
     assert config.channels.test == expected_config.channels.test
 
     assert config.http.host == expected_config.http.host
